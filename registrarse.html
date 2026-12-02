@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konstructix</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="css/materialize.min.css">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <style>
+        .datepicker-date-display {
+            background-color: #212121 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="grey darken-4">
+        <div class="nav-wrapper container">
+            <a href="index.html" class="brand-logo">
+                <img src="img/logo2_1.png" alt="logo" style="width: 180px;">
+            </a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="ingresar.html">Ingresar</a></li>
+                <li><a href="registrarse.html">Registrarse</a></li>
+                <li><a href="descripcion.html">Descripción</a></li>
+            </ul>
+        </div>
+    </nav>
+    <br><br><br>
+    <div class="container">
+        <div class="row">
+            <div class="col s3"></div>
+            <div class="col s6">
+                <form action="registrarUsuario.php">
+                    <p>Nombres:<input type="text" name="nombre" id="nombre"></p>
+                    <p>Apellidos:<input type="text" name="apellido" id="apellido"></p>
+                    <p>
+                    <div class="input-field col s4">
+                        <select>
+                            <option value="" disabled selected></option>
+                            <option value="cc">CC (Cédula de Ciudadania)</option>
+                            <option value="nit">NIT</option>
+                            <option value="ce">CE (Cédula de Extranjería)</option>
+                            <option value="pas">Pasaporte</option>
+                        </select>
+                        <label>Tipo de Documento</label>
+                    </div>
+                    <div class="input-field col s8">
+                        <input type="text" name="numero_doc" id="numero_doc">
+                        <label for="numero_doc">Número de Documento</label>
+                    </div>
+                    </p>
+                    <p>
+                    <div><input type="text" class="datepicker " name="nacim" id="nacim" placeholder="DD/MM/AAAA">
+                        <label for="nacim" class="active">Fecha de Nacimiento</label>
+                    </div>
+                    </p>
+                    <p>Correo Electrónico:<input type="email" name="correo" id="correo" placeholder="ejemplo@gmail.com">
+                    </p>
+                    <p>Contraseña:<input type="password" name="pass" id="pass"></p>
+                    <p>Confirmar Contraseña:<input type="password" name="pass" id="pass"></p>
+                    <p><a class="waves-effect waves-light btn grey darken-4" href="ejemplo">Registrarse</a></p>
+                </form>
+            </div>
+            <div class="col s3"></div>
+        </div>
+    </div>
+    <br><br><br>
+    <footer class="page-footer  grey darken-4">
+        <div class="container">
+            <div class="row">
+                <div class="col l6 s12">
+                    <h5 class="white-text">Sistema de Gestion de Inventario Konstructix ERP.</h5>
+                    <p class="grey-text text-lighten-4">Andres Felipe Ramirez Jaramillo</p>
+                </div>
+                <div class="col l4 offset-l2 s12">
+                    <h5 class="white-text">Links</h5>
+                    <ul>
+                        <li><a class="grey-text text-lighten-3" href="ingresar.html" target="_blank">Ingresar</a></li>
+                        <li><a class="grey-text text-lighten-3" href="registrarse.html" target="_blank">Registrarse</a>
+                        </li>
+                        <li><a class="grey-text text-lighten-3" href="descripcion.html" target="_blank">Descripción</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">
+                Copyright © 2026 konstructix Tech. Todos los derechos reservados.
+                <a class="grey-text text-lighten-4 right" href="#!">Términos y condiciones | Contactanos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="js/materialize.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', function () {
+            var elems = document.querySelectorAll('select');
+            var instances = M.FormSelect.init(elems);
+        });</script>
+
+    <script>document.addEventListener('DOMContentLoaded', function () {
+            var elems = document.querySelectorAll('.datepicker');
+            var instances = M.Datepicker.init(elems, {
+                format: 'dd/mm/yyyy', autoClose: true,
+                minDate: new Date(1900, 0, 1),
+                maxDate: new Date(2025, 11, 31),
+                yearRange: [1900, 2025],
+                i18n: {
+                    months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                    weekdays: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+                    weekdaysShort: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+                    weekdaysAbbrev: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
+                    cancel: 'Cancelar', clear: 'Limpiar', done: 'Aceptar'
+                }
+            });
+        });</script>
+
+</body>
+
+</html>
